@@ -132,6 +132,7 @@ export default function App() {
   const [aiError, setAiError] = useState<string | null>(null);
   const [saveFeedback, setSaveFeedback] = useState(false);
   const [copiedDescAll, setCopiedDescAll] = useState(false);
+  const [bookingLinkFeedback, setBookingLinkFeedback] = useState("");
 
   // Asset filter & AI trim states
   const [headlineFilter, setHeadlineFilter] = useState<
@@ -591,6 +592,29 @@ export default function App() {
                   {campaign.finalUrl}
                   <ExternalLink className="w-3 h-3" />
                 </a>
+                <button
+                  type="button"
+                  className="ml-2 font-medium text-teal-700 hover:underline"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(buildResolvedFinalUrl(campaign));
+                      setBookingLinkFeedback("Booking link copied.");
+                    } catch {
+                      setBookingLinkFeedback("Copy failed. Open the booking link and copy the address.");
+                    }
+                  }}
+                >
+                  Copy booking link
+                </button>
+                <a
+                  href="https://leads.tidyups.ca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-2 font-medium text-teal-700 hover:underline"
+                >
+                  Open Leads CRM
+                </a>
+                <span role="status" className="ml-2">{bookingLinkFeedback}</span>
               </div>
               <h1 className="text-xl font-bold text-slate-900 mt-1">
                 {campaign.campaignName}
